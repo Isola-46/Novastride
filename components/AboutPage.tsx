@@ -1,8 +1,14 @@
-
 import React from 'react';
 import { Globe, Shield, Users, Zap } from 'lucide-react';
 
 const AboutPage: React.FC = () => {
+  const features = [
+    { Icon: Globe, title: "Eco-Conscious", desc: "Recycled mesh and sustainable sourcing." },
+    { Icon: Shield, title: "Built to Last", desc: "High-grade materials tested for durability." },
+    { Icon: Users, title: "Community First", desc: "Designed for the urban movement." },
+    { Icon: Zap, title: "Peak Tech", desc: "Anatomical insoles for max energy return." }
+  ];
+
   return (
     <div className="pt-32 pb-24 min-h-screen">
       <div className="container mx-auto px-6">
@@ -36,15 +42,10 @@ const AboutPage: React.FC = () => {
         </div>
 
         <div className="grid md:grid-cols-4 gap-8">
-          {[
-            { icon: <Globe />, title: "Eco-Conscious", desc: "Recycled mesh and sustainable sourcing." },
-            { icon: <Shield />, title: "Built to Last", desc: "High-grade materials tested for durability." },
-            { icon: <Users />, title: "Community First", desc: "Designed for the urban movement." },
-            { icon: <Zap />, title: "Peak Tech", desc: "Anatomical insoles for max energy return." }
-          ].map((item, i) => (
+          {features.map((item, i) => (
             <div key={i} className="p-10 bg-white/5 border border-white/5 rounded-[2rem] hover:bg-white/10 transition-all group">
               <div className="mb-6 text-[#A3FF00] group-hover:scale-110 transition-transform">
-                {React.cloneElement(item.icon as React.ReactElement, { size: 32 })}
+                <item.Icon size={32} />
               </div>
               <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
               <p className="text-sm text-white/40 leading-relaxed">{item.desc}</p>
